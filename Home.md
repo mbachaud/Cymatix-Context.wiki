@@ -4,9 +4,15 @@ Coordinate-index engine for LLM agents. It retrieves, weighs, and compresses
 a corpus into a context window — without a single LLM call on the retrieval
 path.
 
-- **Version:** this wiki documents **v0.13.3**, released 2026-12-08
-  (tag `v0.13.3` on `bab78941`, PyPI `0.13.3`). 0.13.3 changes no shipped
-  default; it adds opt-in experimental helpers. **0.13.2** (also
+- **Version:** this wiki documents **v0.14.0**, released 2026-12-09
+  (PyPI `0.14.0`). 0.14.0 removes the retired encoder paths and killed
+  retrieval arms ([#593](https://github.com/mbachaud/Cymatix-Context/issues/593):
+  BGE-M3 dense, SPLADE, SEMA and the cold tier, COVER walk, PKI, additive
+  fusion, the Python encoder daemon); all were off by default, so shipped
+  retrieval is unchanged. Their switches still parse and warn once. It adds
+  EXPERIMENTAL per-request retrieval profiles
+  ([#625](https://github.com/mbachaud/Cymatix-Context/pull/625)). 0.13.3
+  (2026-12-08) changed no shipped default. **0.13.2** (also
   2026-12-08) is the release that changed ingest and retrieval defaults:
   rules tagger, sidecars built at ingest, v2 Tantivy schema, BM25-dominant
   fusion with coverage rerank, packet trace on. Stores built before 0.13.2
@@ -57,8 +63,9 @@ path.
   recall@10 / ~30pp MRR on the xl bed
   ([#275](https://github.com/mbachaud/Cymatix-Context/issues/275)), so prefer
   unsharded for accuracy-sensitive corpora.
-- **LLM-free by default on the retrieval path.** Dense (BGE-M3), SPLADE, and
-  PKI all ship default-off since 2026-08-15..19, each flip receipt-gated; the
+- **LLM-free by default on the retrieval path.** Dense (BGE-M3) and SPLADE
+  were turned off in 2026-08 and removed in 0.14.0, as was the path-key
+  index (off since 2026-08-17), each flip receipt-gated; the
   cross-encoder rerank has always shipped default-off. The only model stage
   is the optional splice/compressor (legacy: ribosome), which is disabled by
   default. See [Pipeline](Pipeline).
@@ -102,7 +109,7 @@ path.
 | Page | What's on it |
 |---|---|
 | [Pipeline](Pipeline) | The seven stages, what's optional, what's algorithmic vs model |
-| [Retrieval Dimensions](Retrieval-Dimensions) | The dimension table, RRF vs additive fusion, the cymatics honesty note |
+| [Retrieval Dimensions](Retrieval-Dimensions) | The dimension table, RRF fusion, the cymatics honesty note |
 | [Agent Contract](Agent-Contract) | know/miss shape, the prompt fragment, freshness downgrades, packet semantics |
 | [Architecture Map](Architecture-Map) | Package layout, knowledge-store shape, session registry, storage notes |
 | [Lexicon](Lexicon) | Biology-to-software vocabulary mapping and what stays legacy on the wire |
